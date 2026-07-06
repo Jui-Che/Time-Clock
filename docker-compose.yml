@@ -1,0 +1,9 @@
+services:
+  punch-bot:
+    build: .
+    container_name: discord-punch-clock
+    restart: always          # 崩潰或 NAS 重開機後自動拉起
+    env_file:
+      - .env                 # 讀取 DISCORD_TOKEN
+    volumes:
+      - ./data:/app/data     # punch.db 持久化到 NAS 磁碟
